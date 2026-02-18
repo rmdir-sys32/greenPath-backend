@@ -1,0 +1,29 @@
+services:
+  backend-2:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: greenpath-backend-2
+    ports:
+      - "8000:8000"
+    environment:
+      MAPBOX_ACCESS_TOKEN: ${MAPBOX_ACCESS_TOKEN:-}
+      OPENWEATHER_API_KEY: ${OPENWEATHER_API_KEY:-}
+      MONGODB_URL: ${MONGODB_URL:-mongodb://mongo:27017/greenpath}
+      HOST: ${HOST:-0.0.0.0}
+      PORT: ${PORT:-8000}
+    depends_on:
+      - mongo
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:7
+    container_name: greenpath-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    restart: unless-stopped
+
+volumes:
+  mongo_data:
